@@ -1,6 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import type { Database } from "@/lib/types/database";
+import type { Database } from "@/lib/types/database.generated";
 
 // Used inside Server Components, Server Actions, and Route Handlers only.
 export function createClient() {
@@ -18,8 +18,8 @@ export function createClient() {
           try {
             cookieStore.set({ name, value, ...options });
           } catch {
-            // Called from a Server Component during render — safe to ignore
-            // because middleware refreshes the session on every request.
+            // Called from a Server Component during render.
+            // Middleware refreshes the session on every request.
           }
         },
         remove(name: string, options: CookieOptions) {
@@ -33,3 +33,4 @@ export function createClient() {
     }
   );
 }
+

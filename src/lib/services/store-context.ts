@@ -2,7 +2,6 @@ import { createClient } from "@/lib/supabase/server";
 import { AppError } from "@/lib/utils/errors";
 import { ensureStoreForUser } from "@/lib/services/store";
 import type { StoreRole } from "@/lib/types/database";
-import type { SupabaseClient } from "@supabase/supabase-js";
 
 export interface StoreContext {
   userId: string;
@@ -18,7 +17,7 @@ interface MembershipRow {
 }
 
 async function fetchMembership(
-  supabase: SupabaseClient,
+  supabase: ReturnType<typeof createClient>,
   userId: string
 ): Promise<MembershipRow | null> {
   const { data, error } = await supabase
@@ -88,3 +87,5 @@ export async function getStoreContext(): Promise<StoreContext> {
     role: membership.role as StoreRole,
   };
 }
+
+
