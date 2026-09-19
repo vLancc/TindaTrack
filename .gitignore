@@ -5,3 +5,7 @@ node_modules
 npm-debug.log*
 .DS_Store
 next-env.d.ts
+
+# Local/generated files
+supabase/.temp/
+tsconfig.tsbuildinfo

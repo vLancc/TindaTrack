@@ -90,7 +90,7 @@ export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen flex flex-col justify-center px-6 max-w-sm mx-auto w-full">
       <h1 className="text-xl font-semibold mb-1">Reset password</h1>
-      <p className="text-muted mb-6">We'll email you a reset link.</p>
+      <p className="text-muted mb-6">We&apos;ll email you a reset link.</p>
       <form onSubmit={handleRequest} className="flex flex-col gap-4">
         <Input
           id="email"
@@ -108,3 +108,4 @@ export default function ResetPasswordPage() {
     </div>
   );
 }
+
