@@ -8,6 +8,7 @@ const TABS = [
   { href: "/pos", label: "Scan" },
   { href: "/inventory", label: "Stock" },
   { href: "/history", label: "History" },
+  { href: "/customers", label: "Customers" },
 ];
 
 export function BottomNav() {
